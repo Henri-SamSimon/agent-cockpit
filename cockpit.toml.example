@@ -1,0 +1,37 @@
+# Copy this file to cockpit.toml. Every line is optional: without the file the cockpit shows what it finds.
+
+# port = 8850
+# show_titles = false          # show "Session 3f2a" instead of a title (good for a shared screen)
+# github = false               # never ask `gh` for your open pull requests
+# skip = ["~/private"]         # leaves out the sessions in these folders; only the folder is read from them
+
+[hub]
+name = "Cockpit"
+
+# An area is a part of your work. Sessions in its folders stand under it.
+# Without areas there is one for each project that had a session in the last 30 days.
+[[area]]
+name = "Finance"
+folders = ["~/work/finance"]
+
+[[area]]
+name = "Human Resources"
+folders = ["~/work/hr", "~/work/payroll"]
+
+# Another computer. This one is always shown, with its own name.
+# [[machine]]
+# name = "build box"
+# ssh = "build-box"            # a name from your own ssh settings
+
+# Any program that prints the contract (docs/writing-a-connector.md). `run` starts in the folder of this file.
+# [[connector]]
+# type = "command"
+# name = "Tickets"
+# run = ["./tickets.sh"]
+# every = 60                   # seconds
+
+# Questions about the numbers, answered through your own `claude` command. Off without these lines.
+# [ask]
+# enabled = true
+# usd_per_day = 1.0            # it stops at this many dollars a day
+# model = "sonnet"

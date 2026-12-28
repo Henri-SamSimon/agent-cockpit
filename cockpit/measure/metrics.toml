@@ -1,0 +1,66 @@
+# Every number the measuring shows, and exactly how it is counted.
+# A session is one transcript in ~/.claude/projects with the files of its subagents. A day is a local day.
+# Lines that a forked session repeats from an earlier one count once, in the earlier one.
+# One case counts them twice: the earlier transcript was counted, then deleted, and the fork is still there.
+# Commits and pull requests belong to the path of their project. Move the folder, and the next collect counts them
+# again under the new path; the old rows stay. Then start with a new database file.
+
+[active_minutes]
+unit = "minutes"
+table = "session_day.active_minutes"
+definition = "The pauses of 15 minutes or less between two lines of a session (subagents included), added up per day. A pause across midnight and a single line count 0. Sessions running side by side add up, so this is not clock time."
+
+[sessions]
+unit = "sessions"
+table = "session_day.session_id"
+definition = "Different sessions with at least one line in the days asked about."
+
+[input_tokens]
+unit = "tokens"
+table = "session_day_model.input"
+definition = "usage.input_tokens: input that was not read from or written to the cache. Each model answer counts once, on its day."
+
+[output_tokens]
+unit = "tokens"
+table = "session_day_model.output"
+definition = "usage.output_tokens, thinking included."
+
+[cache_read_tokens]
+unit = "tokens"
+table = "session_day_model.cache_read"
+definition = "usage.cache_read_input_tokens."
+
+[cache_write_tokens]
+unit = "tokens"
+table = "session_day_model.cache_write"
+definition = "usage.cache_creation_input_tokens. Total tokens = input + output + cache read + cache write."
+
+[tool_calls]
+unit = "calls"
+table = "session_day.tool_calls, per tool in session_day_tool.calls"
+definition = "Different tool_use blocks, subagents included."
+
+[subagent_runs]
+unit = "runs"
+table = "session_day.subagent_runs"
+definition = "Subagent transcripts, each counted once, on the day of its first line."
+
+[commits]
+unit = "commits"
+table = "repo_day.commits"
+definition = "Commits on any local or fetched branch of a git project that a session worked in, on the day they were committed, by any author."
+
+[merged_prs]
+unit = "pull requests"
+table = "repo_day.merged_prs, state in repo.pr_status"
+definition = "Pull requests of that project merged on GitHub, on the day of the merge, asked with `gh`. NULL when not asked (no GitHub remote, no `gh`, or github = false): unknown, not zero."
+
+[tokens_per_merged_pr]
+unit = "tokens"
+table = "computed"
+definition = "All tokens of the days asked about, divided by the pull requests merged in them; none when no pull request was merged. A rough cost figure: it also holds tokens of work that needed no pull request."
+
+[area]
+unit = "name"
+table = "session_day.area, repo.area"
+definition = "The [[area]] of cockpit.toml whose folder holds the session, else the name of its project folder; 'Other' when that folder no longer exists and the settings name no area for it."

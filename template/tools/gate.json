@@ -1,0 +1,8 @@
+{
+  "main": "main",
+  "test": [],
+  "rounds": 3,
+  "usd_per_review": 1.0,
+  "model": "opus",
+  "max_diff_kb": 60
+}

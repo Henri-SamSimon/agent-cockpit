@@ -1,0 +1,42 @@
+# Questions with a known answer against the invented data of tests/measure/fixture.py (today = 2026-12-21).
+# The tests run each SQL; the first four also show `ask` what a good query looks like.
+
+[[question]]
+question = "How many minutes were the sessions active in the last 7 days?"
+sql = "SELECT ROUND(SUM(active_minutes), 1) AS active_minutes FROM session_day WHERE day BETWEEN date(:today, '-6 days') AND :today"
+rows = [[23.0]]
+
+[[question]]
+question = "How many tokens did each model use in the last 7 days?"
+sql = "SELECT model, SUM(input + output + cache_read + cache_write) AS tokens FROM session_day_model WHERE day BETWEEN date(:today, '-6 days') AND :today GROUP BY model ORDER BY tokens DESC"
+rows = [["model-large", 4600], ["model-small", 560]]
+
+[[question]]
+question = "How many tokens did each area use in the last 7 days?"
+sql = "SELECT d.area, SUM(m.input + m.output + m.cache_read + m.cache_write) AS tokens FROM session_day_model m JOIN session_day d USING (session_id, day) WHERE m.day BETWEEN date(:today, '-6 days') AND :today GROUP BY d.area ORDER BY tokens DESC"
+rows = [["Finance", 4600], ["Human Resources", 560]]
+
+[[question]]
+question = "How many tokens per merged pull request in the last 7 days?"
+sql = "SELECT ROUND(1.0 * (SELECT SUM(input + output + cache_read + cache_write) FROM session_day_model WHERE day BETWEEN date(:today, '-6 days') AND :today) / NULLIF((SELECT SUM(merged_prs) FROM repo_day WHERE day BETWEEN date(:today, '-6 days') AND :today), 0)) AS tokens_per_pr"
+rows = [[2580.0]]
+
+[[question]]
+question = "Which tool was called most often?"
+sql = "SELECT tool, SUM(calls) AS calls FROM session_day_tool GROUP BY tool ORDER BY calls DESC, tool LIMIT 1"
+rows = [["Read", 2]]
+
+[[question]]
+question = "How many subagent runs were there, and on which days?"
+sql = "SELECT day, SUM(subagent_runs) AS runs FROM session_day GROUP BY day HAVING runs > 0"
+rows = [["2026-12-20", 1]]
+
+[[question]]
+question = "How many active minutes did the week before have?"
+sql = "SELECT ROUND(SUM(active_minutes), 1) AS active_minutes FROM session_day WHERE day BETWEEN date(:today, '-13 days') AND date(:today, '-7 days')"
+rows = [[5.0]]
+
+[[question]]
+question = "How many commits were made per project?"
+sql = "SELECT name, SUM(commits) AS commits FROM repo JOIN repo_day ON repo_day.repo_id = repo.id GROUP BY repo.id ORDER BY name"
+rows = [["books", 2]]

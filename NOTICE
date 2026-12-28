@@ -1,0 +1,7 @@
+Agent Cockpit
+MIT License. The copyright line is in LICENSE.
+
+The rules for writing code in template/ are based on Andrej Karpathy's notes on coding with language models, in the
+form of https://github.com/multica-ai/andrej-karpathy-skills (MIT License).
+
+This project is not affiliated with Anthropic. Claude and Claude Code are names of Anthropic.
