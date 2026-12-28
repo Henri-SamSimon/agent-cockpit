@@ -1,8 +1,12 @@
 # Agent Cockpit
 
-A live map of the Claude Code sessions on your computer: your areas (for example Finance or Human Resources), the
-sessions in them, their subagents, your computers and what starts by itself. It finds them on its own, needs only
-Python, and comes with a small set of rules and gates to copy for your own agents.
+Agent Cockpit is one live map for a whole system of AI agents. In the middle is the cockpit. Around it are your areas,
+and you choose what they are: the parts of one app (frontend, backend, tests), several projects side by side, or the
+teams of a business. Under each area are its sessions and their subagents. Start with one computer, then add other
+computers, your servers and your own tools. It finds the Claude Code sessions on your computer by itself. Anything else
+connects with a small script.
+
+It needs only Python, and comes with a small set of rules and gates to copy for your own agents.
 
 ![The map: a hub in the middle, four areas under it, sessions and subagents under the areas, two computers beside it](docs/home.png)
 
