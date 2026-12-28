@@ -56,8 +56,8 @@ class Source:
 def sources(settings):
     """The connectors these settings ask for. The demo is one connector like any other."""
     if settings.demo:
-        from demo import company
-        return [Source("Demo", lambda: company.read(settings), 2)]
+        from demo import project
+        return [Source("Demo", lambda: project.read(settings), 2)]
     found = [Source("Claude Code", lambda: claude_code.read(settings), 3),
              Source("This computer", lambda: machine.read(settings), 10),
              Source("Schedules", lambda: schedules.read(settings), 60)]

@@ -11,7 +11,7 @@ Python's standard library and one HTML page. No build step, no database for the 
 | `cockpit/server.py` | one thread for each connector, one small web server |
 | `cockpit/page.html` | asks for the map every 2 seconds and draws it |
 | `cockpit/measure/` | the numbers: counts per area, questions |
-| `demo/company.py` | the invented company, as a connector |
+| `demo/project.py` | the invented software project, as a connector |
 
 ## From a file to a box
 

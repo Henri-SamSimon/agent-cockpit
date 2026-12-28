@@ -17,7 +17,7 @@ class ContractError(ValueError):
 
 
 def slug(name):
-    """The id of an area: "Human Resources" becomes "human-resources"."""
+    """The id of an area: "Mobile App" becomes "mobile-app"."""
     id = re.sub(r"[^\w]+", "-", name.lower()).strip("-") or "area"
     return "hub-area" if id == HUB else id
 

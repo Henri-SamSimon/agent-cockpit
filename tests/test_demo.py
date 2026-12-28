@@ -2,7 +2,7 @@ import json
 import unittest
 
 from cockpit import config, model, server
-from demo import company
+from demo import project
 
 
 class Demo(unittest.TestCase):
@@ -10,13 +10,13 @@ class Demo(unittest.TestCase):
         settings = config.Settings(home=None, folder=None, demo=True)
         seen = set()
         for step in range(2 * 12):
-            answer = model.check(company.read(settings, now=1_000_000 * company.STEP + step * company.STEP))
+            answer = model.check(project.read(settings, now=1_000_000 * project.STEP + step * project.STEP))
             found = model.merge([("Demo", answer)], "Cockpit")
             ids = {n["id"] for n in answer["nodes"]}
             self.assertEqual(len(ids), len(answer["nodes"]))
             self.assertTrue(all(n.get("parent", model.HUB) in ids | {model.HUB} for n in answer["nodes"]))
             self.assertEqual(len(found["links"]), len(answer["links"]), "a link without one of its ends")
-            self.assertEqual({n["name"] for n in answer["nodes"] if n["kind"] == "area"}, {"Finance", "Human Resources", "Marketing", "Engineering"})
+            self.assertEqual({n["name"] for n in answer["nodes"] if n["kind"] == "area"}, {"Frontend", "Backend", "Tests", "Docs"})
             seen.add(json.dumps([(n["id"], n["state"]) for n in answer["nodes"]]))
         self.assertGreater(len(seen), 10)
 

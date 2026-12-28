@@ -1,4 +1,4 @@
-"""An invented company, as a connector like any other. Every name and number here is made up.
+"""An invented software project (a recipe app), as a connector like any other. Every name and number here is made up.
 
 What a session does over time stands in one short text per row, one sign for each STEP seconds, read again and again:
 w = working, q = waits for an answer, i = idle, d = done, . = not there.
@@ -11,37 +11,37 @@ STEP = 12
 STATE = {"w": "working", "q": "waiting", "i": "idle", "d": "done"}
 OPUS, SONNET, HAIKU = "claude-opus-5-6", "claude-sonnet-5-6", "claude-haiku-5-5"
 
-AREAS = [("finance", "Finance"), ("human-resources", "Human Resources"), ("marketing", "Marketing"), ("engineering", "Engineering")]
+AREAS = [("frontend", "Frontend"), ("docs", "Docs"), ("tests", "Tests"), ("backend", "Backend")]
 
 # id, parent, name, model, tool, tokens in context, over time
 SESSIONS = [
-    ("fin", "finance", "Finance manager", OPUS, "Agent", 84_000, "wwwwwwqwwwii"),
-    ("fin-match", "fin", "Match invoices", SONNET, "Read", 61_000, "wwwwwwwwwwdd"),
-    ("fin-cash", "fin", "Cash plan", SONNET, "Bash", 32_000, "iiiiwwwwwwii"),
-    ("hr", "human-resources", "People manager", OPUS, "Read", 47_000, "iiwwwwiiiiii"),
-    ("hr-start", "hr", "First week plan", SONNET, "Write", 28_000, "ddwwwwwqqddd"),
-    ("mar", "marketing", "Marketing manager", OPUS, "WebSearch", 73_000, "iiiiiiiiwwww"),
-    ("mar-news", "mar", "January newsletter", SONNET, "Edit", 39_000, "wwwwqqwwwwww"),
-    ("eng", "engineering", "Engineering manager", OPUS, "Agent", 118_000, "wwwwwwwwwwqw"),
-    ("eng-search", "eng", "Faster invoice search", SONNET, "Edit", 96_000, "wwwwwwwwwwww"),
-    ("eng-zone", "eng", "Time zone in the reports", SONNET, "Bash", 54_000, "iiwwwwwwwiii"),
-    ("eng-base", "eng", "Database upgrade", OPUS, "Read", 71_000, "wwwwiiiiddww"),
+    ("fe", "frontend", "Frontend manager", OPUS, "Agent", 84_000, "wwwwwwqwwwii"),
+    ("fe-dark", "fe", "Dark mode", SONNET, "Edit", 61_000, "wwwwwwwwwwdd"),
+    ("fe-form", "fe", "Sign-up form", SONNET, "Bash", 32_000, "iiiiwwwwwwii"),
+    ("do", "docs", "Docs manager", OPUS, "Read", 47_000, "iiwwwwiiiiii"),
+    ("do-setup", "do", "Setup guide", SONNET, "Write", 28_000, "ddwwwwwqqddd"),
+    ("te", "tests", "Test manager", OPUS, "Read", 73_000, "iiiiiiiiwwww"),
+    ("te-login", "te", "Unstable login test", SONNET, "Edit", 39_000, "wwwwqqwwwwww"),
+    ("be", "backend", "Backend manager", OPUS, "Agent", 118_000, "wwwwwwwwwwqw"),
+    ("be-search", "be", "Faster recipe search", SONNET, "Edit", 96_000, "wwwwwwwwwwww"),
+    ("be-photo", "be", "Smaller photo uploads", SONNET, "Bash", 54_000, "iiwwwwwwwiii"),
+    ("be-base", "be", "Database upgrade", OPUS, "Read", 71_000, "wwwwiiiiddww"),
 ]
 # parent, name, type, model, tool, over time
 SUBAGENTS = [
-    ("fin-match", "Read the bank", "Explore", HAIKU, "Read", "wwwwwwww...."),
-    ("fin-match", "Check totals", "critic", SONNET, "Bash", "......wwwwdd"),
-    ("hr-start", "Open points", "Explore", HAIKU, "Grep", "..wwwwdd...."),
-    ("mar-news", "Check facts", "critic", SONNET, "WebFetch", "......wwwwww"),
-    ("eng-search", "Slow queries", "general-purpose", SONNET, "Bash", "wwwwwwwwdd.."),
-    ("eng-search", "Review", "critic", OPUS, "Read", "....wwwwwwww"),
-    ("eng-zone", "Date fields", "Explore", HAIKU, "Grep", "...wwwwd...."),
+    ("fe-dark", "Find the colors", "Explore", HAIKU, "Grep", "wwwwwwww...."),
+    ("fe-dark", "Check contrast", "critic", SONNET, "Bash", "......wwwwdd"),
+    ("do-setup", "Open points", "Explore", HAIKU, "Grep", "..wwwwdd...."),
+    ("te-login", "Repeat the test", "general-purpose", SONNET, "Bash", "......wwwwww"),
+    ("be-search", "Slow queries", "general-purpose", SONNET, "Bash", "wwwwwwwwdd.."),
+    ("be-search", "Review", "critic", OPUS, "Read", "....wwwwwwww"),
+    ("be-photo", "Image formats", "Explore", HAIKU, "Grep", "...wwwwd...."),
 ]
 GATE = [("brief", "Brief", "what done looks like"), ("build", "Build", "on a branch of its own"), ("tests", "Tests", "on the exact commit"),
         ("critic", "Critic", "a fresh reader looks for bugs"), ("merge", "Merge", "only through the gate"), ("live", "Live check", "or back to the last version")]
-CHANGES = ["Faster invoice search", "Time zone in the reports"]
-SCHEDULES = [("backup", "Nightly backup", "every day 02:00"), ("bank", "Fetch the bank lines", "every day 07:00"), ("links", "Check the links", "every 6 h"),
-             ("report", "Weekly report", "Friday 16:00")]
+CHANGES = ["Faster recipe search", "Smaller photo uploads"]
+SCHEDULES = [("backup", "Nightly backup", "every day 02:00"), ("nightly", "Nightly test run", "every day 03:00"), ("links", "Check the links", "every 6 h"),
+             ("packages", "Update the packages", "Friday 16:00")]
 
 
 def read(settings, now=None):
@@ -71,7 +71,7 @@ def read(settings, now=None):
         if state:
             nodes.append({"id": f"sub-{row}", "parent": parent, "kind": "subagent", "name": name, "state": state, "at": since,
                           "detail": f"{kind} · {model}" + (f" · uses {tool}" if state == "working" else "")})
-    counts = {"finance": 41, "human-resources": 17, "marketing": 26, "engineering": 88}
+    counts = {"frontend": 41, "docs": 17, "tests": 26, "backend": 88}
     nodes += [{"id": id, "kind": "area", "name": name, "state": "working" if id in busy else "idle", "numbers": {"sessions in 30 days": counts[id]}} for id, name in AREAS]
 
     station, change = step // 2 % len(GATE), CHANGES[step // (2 * len(GATE)) % len(CHANGES)]
@@ -91,6 +91,6 @@ def read(settings, now=None):
 
     links += [{"from": "schedules", "to": HUB, "label": "start work"}, {"from": "rules", "to": HUB, "label": "check each command"}, {"from": "tickets", "to": HUB, "label": "bring work"},
               {"from": HUB, "to": "studio", "label": "runs on"}, {"from": HUB, "to": "build-box", "label": "runs on"}, {"from": HUB, "to": "gate", "label": "sends changes"},
-              {"from": "eng-search", "to": "gate", "label": "sends changes"}, {"from": "eng-zone", "to": "gate", "label": "sends changes"},
-              {"from": "eng-search", "to": "build-box", "label": "runs tests on"}, {"from": "tickets", "to": "mar", "label": "bring work"}, {"from": "time-bank", "to": "fin-match", "label": "starts"}]
+              {"from": "be-search", "to": "gate", "label": "sends changes"}, {"from": "be-photo", "to": "gate", "label": "sends changes"},
+              {"from": "be-search", "to": "build-box", "label": "runs tests on"}, {"from": "tickets", "to": "be", "label": "bring work"}, {"from": "time-nightly", "to": "te-login", "label": "starts"}]
     return {"nodes": nodes, "links": links}

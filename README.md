@@ -10,7 +10,7 @@ It needs only Python, and comes with a small set of rules and gates to copy for 
 
 ![The map: a hub in the middle, four areas under it, sessions and subagents under the areas, two computers beside it](docs/home.png)
 
-*The demo. The company and every number in it are invented.*
+*The demo: a team of agents builds a recipe app. The project and every number in it are invented.*
 
 ## Quick start
 
@@ -28,7 +28,7 @@ cd agent-cockpit
 python3 -m cockpit demo
 ```
 
-Open http://localhost:8850 to see the invented company at work. For your own sessions, stop it with Ctrl-C and start:
+Open http://localhost:8850 to see the invented project at work. For your own sessions, stop it with Ctrl-C and start:
 
 ```bash
 python3 -m cockpit
@@ -67,7 +67,7 @@ becomes a grey box with the reason; the rest of the map goes on. More in [docs/a
 | Command | What it does |
 |---|---|
 | `python3 -m cockpit` | your map |
-| `python3 -m cockpit demo` | the invented company |
+| `python3 -m cockpit demo` | the invented project |
 | `python3 -m cockpit check` | reads everything once and says what was found or what failed |
 | `python3 -m cockpit collect` | counts what the sessions did, for the page "Numbers"; run it again for newer numbers |
 | `python3 -m cockpit ask "..."` | a question about these numbers in plain words (off until you switch it on) |
@@ -100,13 +100,16 @@ To name your own areas, copy `cockpit.toml.example` to `cockpit.toml`:
 
 ```toml
 [[area]]
-name = "Human Resources"
-folders = ["~/work/hr", "~/work/payroll"]
+name = "Backend"
+folders = ["~/code/app/backend", "~/code/app/database"]
 
 [[machine]]
 name = "build box"
 ssh = "build-box"        # a name from your own ssh settings
 ```
+
+An area can be a folder inside one repository. Commits and pull requests then count for the area that holds the top
+folder of the repository; without one they stand under "Other".
 
 The example file lists the settings. A misspelled setting stops the start with a message that names it.
 

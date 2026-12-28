@@ -5,8 +5,8 @@ Sessions that write code for you, with a second pair of eyes and a gate in front
 ```mermaid
 flowchart TD
     H([You]) <--> C[Cockpit session<br/>in this folder]
-    C --> F[Manager: Finance<br/>areas/finance]
-    C --> P[Manager: Human Resources<br/>areas/human-resources]
+    C --> F[Manager: Frontend<br/>areas/frontend]
+    C --> P[Manager: Backend<br/>areas/backend]
     F --> W[Worker<br/>one brief, own branch]
     P --> X[Worker<br/>one brief, own branch]
     W & X --> R{tools/review.py<br/>fresh critic}
@@ -40,8 +40,8 @@ flowchart TD
 
 ```toml
 [[area]]
-name = "Finance"
-folders = ["<this folder>/areas/finance"]
+name = "Frontend"
+folders = ["<this folder>/areas/frontend"]
 ```
 
 ## What this does not do

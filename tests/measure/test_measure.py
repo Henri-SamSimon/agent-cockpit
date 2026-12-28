@@ -69,20 +69,20 @@ class Collect(Base):
         self.settings.skip = [self.home / "work" / "people"]
         self.db.rename(self.db.with_suffix(".old"))
         self.run_collect()
-        self.assertEqual(self.query("SELECT DISTINCT area FROM session_day"), [("Finance",)])
+        self.assertEqual(self.query("SELECT DISTINCT area FROM session_day"), [("Backend",)])
 
     def test_skip_follows_links(self):
         link = self.home / "link"
         link.symlink_to(self.home / "work")
         self.settings.skip = [link / "people"]      # the sessions name the real folder
         self.run_collect()
-        self.assertEqual(self.query("SELECT DISTINCT area FROM session_day"), [("Finance",)])
+        self.assertEqual(self.query("SELECT DISTINCT area FROM session_day"), [("Backend",)])
 
     def test_a_vanished_folder_keeps_the_area_an_earlier_run_saw(self):
         self.settings.areas = []
         (self.home / "work" / "people").rmdir()
         self.run_collect()
-        self.assertEqual(self.query("SELECT DISTINCT area FROM session_day WHERE session_id = 'three'"), [("Human Resources",)])
+        self.assertEqual(self.query("SELECT DISTINCT area FROM session_day WHERE session_id = 'three'"), [("Frontend",)])
 
     def test_pull_requests_come_from_gh_and_unknown_is_not_zero(self):
         fixture.git(self.home / "work" / "books", "remote", "add", "origin", "https://github.com/invented/books.git")
@@ -150,7 +150,7 @@ class Summary(Base):
         self.assertEqual((totals["Active time, last 7 days"], totals["Active time, 7 days before"]), (23, 5))
         self.assertEqual((totals["Tokens, last 7 days"], totals["Tokens, 7 days before"]), (5160, 30))
         self.assertEqual((totals["Sessions, 14 days"], totals["Commits, 14 days"]), (3, 2))
-        self.assertEqual([r["name"] for r in self.chart(data, "Tokens per area")], ["Finance", "Human Resources"])
+        self.assertEqual([r["name"] for r in self.chart(data, "Tokens per area")], ["Backend", "Frontend"])
         self.assertEqual(self.chart(data, "Tokens per model")[0], {"name": "model-large", "value": 4630})
         self.assertEqual(len(self.chart(data, "Active minutes per day")), 14)
         self.assertFalse([name for name in totals if "pull request" in name])      # no GitHub remote: unknown
@@ -165,7 +165,7 @@ class Summary(Base):
         data = api.summary(self.settings, today=TODAY)
         self.assertEqual(self.numbers(data)["Merged pull requests, last 7 days"], 2)
         self.assertEqual(self.numbers(data)["Tokens per merged pull request, 14 days"], 2595)
-        self.assertEqual(self.chart(data, "Tokens per merged pull request, by area"), [{"name": "Finance", "value": 2315}])
+        self.assertEqual(self.chart(data, "Tokens per merged pull request, by area"), [{"name": "Backend", "value": 2315}])
 
     def test_without_a_database_the_numbers_are_empty(self):
         self.db.rename(self.db.with_suffix(".old"))
@@ -174,9 +174,9 @@ class Summary(Base):
         self.assertEqual((data["totals"], data["charts"]), ([], []))
         self.assertFalse(self.db.exists())
 
-    def test_demo_has_the_same_shape_and_the_invented_company(self):
+    def test_demo_has_the_same_shape_and_the_invented_project(self):
         demo = api.demo(TODAY)
-        self.assertEqual(sorted(r["name"] for r in self.chart(demo, "Tokens per area")), ["Engineering", "Finance", "Human Resources", "Marketing"])
+        self.assertEqual(sorted(r["name"] for r in self.chart(demo, "Tokens per area")), ["Backend", "Docs", "Frontend", "Tests"])
         self.assertGreater(self.numbers(demo)["Tokens per merged pull request, 14 days"], 0)
         self.assertTrue(all(type(r["value"]) is int for c in demo["charts"] for r in c["rows"]))
         json.dumps(demo)

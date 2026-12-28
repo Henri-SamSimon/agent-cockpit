@@ -35,8 +35,8 @@ every = 60
 | `numbers` | no | names with numbers. A name that ends in ` %` is drawn as a bar, for example `{"Memory %": 61}` |
 | `at` | no | a time in seconds since 1970; the page shows how long ago that was |
 
-An area's id is its name in small letters with a hyphen for each gap: "Human Resources" is `human-resources`. With
-`"parent": "human-resources"` a box stands in that area.
+An area's id is its name in small letters with a hyphen for each gap: "Mobile App" is `mobile-app`. With
+`"parent": "mobile-app"` a box stands in that area.
 
 ## A line: `links`
 
@@ -44,7 +44,7 @@ An area's id is its name in small letters with a hyphen for each gap: "Human Res
 the hub. The others appear when you open one of the two boxes. A line to a box that is not there is left out.
 
 Boxes with the same parent that are linked one after the other, without a gap, are drawn as stations of one way. The merge
-gate in the demo does this (`demo/company.py`).
+gate in the demo does this (`demo/project.py`).
 
 ## When it goes wrong
 

@@ -47,7 +47,7 @@ class ServerTest(HomeTest):
         answer, text = self.get("/api/map")
         data = json.loads(text)
         self.assertTrue(data["demo"])
-        self.assertIn("Finance", [n["name"] for n in data["nodes"]])
+        self.assertIn("Backend", [n["name"] for n in data["nodes"]])
 
     def test_page_loads_nothing_from_elsewhere(self):
         text = server.PAGE.read_text(encoding="utf-8").replace("http://www.w3.org/2000/svg", "")

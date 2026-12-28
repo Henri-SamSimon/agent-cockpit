@@ -28,9 +28,9 @@ class Init(unittest.TestCase):
         code, said = init(self.folder)
         self.assertEqual(code, 0)
         made = snapshot(self.folder)
-        for name in ("CLAUDE.md", "README.md", "areas/finance/CLAUDE.md", "areas/human-resources/CLAUDE.md", "briefs/worker-brief.md",
+        for name in ("CLAUDE.md", "README.md", "areas/frontend/CLAUDE.md", "areas/backend/CLAUDE.md", "briefs/worker-brief.md",
                      "rules/karpathy.md", "rules/workflow.md", "rules/report-format.md", ".claude/settings.json",
-                     "areas/finance/.claude/settings.json", "hooks/guard.py", "tools/review.py", "tools/merge.py", "tools/gate.json"):
+                     "areas/frontend/.claude/settings.json", "hooks/guard.py", "tools/review.py", "tools/merge.py", "tools/gate.json"):
             self.assertIn(name, made)
             self.assertIn(f"made  {name}", said)
         code, said = init(self.folder)

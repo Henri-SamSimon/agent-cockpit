@@ -9,7 +9,7 @@ class Config(HomeTest):
     def test_example_file_is_right(self):
         example = Path(config.__file__).parents[1] / "cockpit.toml.example"
         found = config.load(example, self.home)
-        self.assertEqual(found.areas[0], {"name": "Finance", "folders": [self.home / "work/finance"]})
+        self.assertEqual(found.areas[0], {"name": "Frontend", "folders": [self.home / "code/app/frontend"]})
         text = example.read_text().replace('# [[', '[[')
         text = "\n".join(line[2:] if line.startswith("# ") and " = " in line and not line.startswith("# port =  ") else line for line in text.splitlines())
         everything = config.load(self.write("all.toml", text), self.home)      # the lines behind # are right too

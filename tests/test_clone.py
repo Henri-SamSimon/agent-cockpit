@@ -16,7 +16,7 @@ class CloneTest(unittest.TestCase):
             clone, made = Path(folder, "clone"), Path(folder, "made")
             subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(ROOT), str(clone)], check=True, capture_output=True)
             subprocess.run([sys.executable, "-m", "cockpit", "init", str(made)], cwd=clone, check=True, capture_output=True)
-            for place in ("", "areas/finance", "areas/human-resources"):
+            for place in ("", "areas/frontend", "areas/backend"):
                 self.assertTrue((made / place / ".claude/settings.json").is_file(), place or "the top folder")
 
     def test_no_template_file_is_ignored(self):

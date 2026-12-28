@@ -29,7 +29,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(prog="python3 -m cockpit", description="A live map of your Claude Code sessions, on this computer only.",
                                      epilog="also: " + ", ".join(f"{name} ({what})" for name, (_, what) in OTHER.items()))
     parser.add_argument("command", nargs="?", default="serve", choices=["serve", "demo", "check"],
-                        help="serve: your own map (default); demo: an invented company; check: read everything once and say what was found")
+                        help="serve: your own map (default); demo: an invented software project; check: read everything once and say what was found")
     parser.add_argument("--config", help="the settings file (default: cockpit.toml in this folder, when it exists)")
     parser.add_argument("--port", type=int, help="the port of the page (default 8850)")
     args = parser.parse_args(argv)

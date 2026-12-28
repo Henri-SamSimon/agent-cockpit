@@ -9,14 +9,15 @@
 name = "Cockpit"
 
 # An area is a part of your work. Sessions in its folders stand under it.
+# Commits and pull requests count for the area that holds the top folder of their repository.
 # Without areas there is one for each project that had a session in the last 30 days.
 [[area]]
-name = "Finance"
-folders = ["~/work/finance"]
+name = "Frontend"
+folders = ["~/code/app/frontend"]
 
 [[area]]
-name = "Human Resources"
-folders = ["~/work/hr", "~/work/payroll"]
+name = "Backend"
+folders = ["~/code/app/backend", "~/code/app/database"]
 
 # Another computer. This one is always shown, with its own name.
 # [[machine]]

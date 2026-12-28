@@ -82,11 +82,11 @@ def _chart(title, unit, pairs):
 
 
 def demo(today=None):
-    """The same shape for the invented company of the demo. Every number is made up."""
+    """The same shape for the invented project of the demo. Every number is made up."""
     today = today or date.today()
     conn = sqlite3.connect(":memory:")
     conn.executescript(collect.SCHEMA)
-    for size, area in enumerate(("Finance", "Human Resources", "Marketing", "Engineering"), start=1):
+    for size, area in enumerate(("Docs", "Tests", "Frontend", "Backend"), start=1):
         repo = area.lower().replace(" ", "-")
         conn.execute("INSERT INTO repo VALUES (?,?,?,'ok')", (repo, repo, area))
         for back in range(14):

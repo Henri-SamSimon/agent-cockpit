@@ -14,7 +14,7 @@ rows = [["model-large", 4600], ["model-small", 560]]
 [[question]]
 question = "How many tokens did each area use in the last 7 days?"
 sql = "SELECT d.area, SUM(m.input + m.output + m.cache_read + m.cache_write) AS tokens FROM session_day_model m JOIN session_day d USING (session_id, day) WHERE m.day BETWEEN date(:today, '-6 days') AND :today GROUP BY d.area ORDER BY tokens DESC"
-rows = [["Finance", 4600], ["Human Resources", 560]]
+rows = [["Backend", 4600], ["Frontend", 560]]
 
 [[question]]
 question = "How many tokens per merged pull request in the last 7 days?"

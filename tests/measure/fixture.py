@@ -67,6 +67,6 @@ def make(home):
     ])
     os.utime(finance / "one.jsonl", (1_000_000, 1_000_000))              # the original is older than its fork
 
-    (home / "cockpit.toml").write_text('github = true\n[[area]]\nname = "Finance"\nfolders = ["~/work/books"]\n'
-                                       '[[area]]\nname = "Human Resources"\nfolders = ["~/work/people"]\n', encoding="utf-8")
+    (home / "cockpit.toml").write_text('github = true\n[[area]]\nname = "Backend"\nfolders = ["~/work/books"]\n'
+                                       '[[area]]\nname = "Frontend"\nfolders = ["~/work/people"]\n', encoding="utf-8")
     return config.load(home / "cockpit.toml", home=home)
